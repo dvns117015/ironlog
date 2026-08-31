@@ -12,10 +12,29 @@ html, body, #root {
 
 body {
   margin: 0;
-  font-family: 'Inter', system-ui, sans-serif;
-  background: #121214;
-  color: #f2f2f4;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, sans-serif;
+  background: #000000;
+  background-image: radial-gradient(120% 60% at 50% -10%, #241209 0%, #000000 55%);
+  background-attachment: fixed;
+  color: #ffffff;
   overscroll-behavior-y: none;
+}
+
+@layer components {
+  .glass {
+    background-color: rgba(255, 255, 255, 0.055);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    backdrop-filter: blur(30px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+  .glass-strong {
+    background-color: rgba(255, 255, 255, 0.09);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    backdrop-filter: blur(30px) saturate(180%);
+  }
+  .glass-2 {
+    background-color: rgba(255, 255, 255, 0.09);
+  }
 }
 
 input[type='number']::-webkit-inner-spin-button,

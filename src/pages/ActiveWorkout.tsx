@@ -11,6 +11,7 @@ import { SetRow } from '../components/SetRow'
 import { RestTimerBar } from '../components/RestTimerBar'
 import { PrToast } from '../components/PrToast'
 import { ExercisePicker } from '../components/ExercisePicker'
+import { PauseIcon, PlayIcon, XIcon } from '../components/icons'
 
 export function ActiveWorkout() {
   const { activeSession, setActiveSession, addSession, data } = useUserData()
@@ -32,7 +33,7 @@ export function ActiveWorkout() {
   if (!activeSession) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-3 px-6 text-center">
-        <p className="text-gray-400">Không có buổi tập nào đang diễn ra.</p>
+        <p className="text-ink-secondary">Không có buổi tập nào đang diễn ra.</p>
         <button onClick={() => navigate('/workout/new')} className="rounded-xl bg-accent px-4 py-2 text-sm font-bold text-white">
           Tạo buổi tập mới
         </button>
@@ -118,25 +119,22 @@ export function ActiveWorkout() {
     <div className="mx-auto max-w-md px-4 pb-40 pt-4">
       {prToast && <PrToast event={prToast} onClose={() => setPrToast(null)} />}
 
-      <div className="mb-4 flex items-center justify-between">
-        <button onClick={cancelWorkout} className="text-sm font-semibold text-gray-500">
+      <div className="mb-3 flex items-center justify-between">
+        <button onClick={cancelWorkout} className="text-[15px] font-medium text-ink-secondary">
           Huỷ
         </button>
-        <div className="flex items-center gap-2">
-          <span className="text-lg font-bold tabular-nums text-white">{formatDuration(timer.elapsed)}</span>
-          <button
-            onClick={timer.toggle}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-raised text-sm"
-          >
-            {timer.running ? '⏸' : '▶'}
+        <div className="flex items-center gap-2.5">
+          <span className="text-[19px] font-bold tracking-tight tabular-nums text-white">{formatDuration(timer.elapsed)}</span>
+          <button onClick={timer.toggle} className="glass flex h-[30px] w-[30px] items-center justify-center rounded-full">
+            {timer.running ? <PauseIcon size={12} /> : <PlayIcon size={12} />}
           </button>
         </div>
-        <button onClick={finishWorkout} className="rounded-full bg-accent px-4 py-1.5 text-sm font-bold text-white">
+        <button onClick={finishWorkout} className="rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-white">
           Xong
         </button>
       </div>
 
-      <h1 className="mb-4 text-lg font-bold text-white">{session.programName || 'Buổi tập tự do'}</h1>
+      <h1 className="mb-2 text-[22px] font-bold tracking-tight text-white">{session.programName || 'Buổi tập tự do'}</h1>
 
       <div className="space-y-4">
         {session.exercises.map((ex) => {
@@ -145,12 +143,12 @@ export function ActiveWorkout() {
           return (
             <div
               key={ex.id}
-              className={`rounded-2xl p-3 shadow-card transition-colors ${
-                allDone ? 'bg-accent/10 ring-1 ring-accent/40' : 'bg-surface-raised'
-              }`}
+              className={`glass rounded-[26px] p-4 transition-colors ${allDone ? 'bg-accent/[0.08]' : ''}`}
             >
-              <div className="mb-2 flex items-center gap-2">
-                <span className="text-xl">{ex.icon}</span>
+              <div className="mb-1 flex items-center gap-2.5">
+                <div className="glass-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl text-lg">
+                  {ex.icon}
+                </div>
                 <div className="min-w-0 flex-1">
                   {isEditing ? (
                     <input
@@ -160,21 +158,21 @@ export function ActiveWorkout() {
                         patchExercise(ex.id, { name: e.target.value || ex.name })
                         setEditingName(null)
                       }}
-                      className="w-full bg-transparent text-sm font-bold text-white outline-none"
+                      className="w-full bg-transparent text-[15px] font-semibold text-white outline-none"
                     />
                   ) : (
-                    <button className="truncate text-left text-sm font-bold text-white" onClick={() => setEditingName(ex.id)}>
-                      {ex.name} {allDone && '✅'}
+                    <button className="truncate text-left text-[15px] font-semibold text-white" onClick={() => setEditingName(ex.id)}>
+                      {ex.name}
                     </button>
                   )}
-                  <div className="text-xs text-gray-500">{ex.muscle}</div>
+                  <div className="text-xs text-ink-secondary">{ex.muscle}</div>
                 </div>
-                <button onClick={() => deleteExercise(ex.id)} className="text-gray-600">
-                  ✕
+                <button onClick={() => deleteExercise(ex.id)} className="shrink-0 text-ink-tertiary">
+                  <XIcon size={15} strokeWidth={1.8} />
                 </button>
               </div>
 
-              <div className="space-y-1.5">
+              <div>
                 {ex.sets.map((set, i) => (
                   <SetRow
                     key={set.id}
@@ -190,7 +188,7 @@ export function ActiveWorkout() {
 
               <button
                 onClick={() => addSet(ex)}
-                className="mt-2 w-full rounded-lg border border-dashed border-surface-border py-2 text-xs font-semibold text-gray-500"
+                className="mt-2 w-full rounded-2xl border border-dashed border-white/[0.14] py-2.5 text-[13px] font-semibold text-ink-secondary"
               >
                 + Thêm hiệp
               </button>
@@ -201,7 +199,7 @@ export function ActiveWorkout() {
 
       <button
         onClick={() => setShowAddExercise(true)}
-        className="mt-4 w-full rounded-xl border border-dashed border-surface-border py-3 text-sm font-semibold text-gray-400"
+        className="mt-4 w-full rounded-2xl border border-dashed border-white/[0.14] py-3 text-sm font-semibold text-ink-secondary"
       >
         + Thêm bài tập
       </button>
@@ -220,9 +218,9 @@ export function ActiveWorkout() {
         <div className="fixed inset-0 z-50 flex items-end bg-black/60" onClick={() => setShowAddExercise(false)}>
           <div
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[80vh] w-full overflow-y-auto rounded-t-3xl bg-surface p-4 pb-8"
+            className="glass max-h-[80vh] w-full overflow-y-auto rounded-t-[28px] border-b-0 p-4 pb-8"
           >
-            <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-surface-border" />
+            <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/20" />
             <h2 className="mb-3 text-base font-bold text-white">Thêm bài tập</h2>
             <ExercisePicker
               selectedIds={session.exercises.map((e) => e.exerciseId)}

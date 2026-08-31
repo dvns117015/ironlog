@@ -1,0 +1,191 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    :root{
+      --bg:#000000; --glass:rgba(255,255,255,0.055); --glass-2:rgba(255,255,255,0.09);
+      --border:rgba(255,255,255,0.09);
+      --accent:#ff5c1a; --accent-soft:rgba(255,92,26,0.16);
+      --text:#ffffff; --text-2:rgba(235,235,245,0.6); --text-3:rgba(235,235,245,0.3);
+      --green:#30d158; --sky:#0a84ff;
+      --font:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Inter',sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:var(--font); background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; }
+    a { color: var(--accent); text-decoration:none; }
+    .glass { background:var(--glass); -webkit-backdrop-filter:blur(30px) saturate(180%); backdrop-filter:blur(30px) saturate(180%); border:1px solid var(--border); }
+  </style>
+</helmet>
+
+<div style="width:390px;height:844px;background:radial-gradient(120% 60% at 50% -10%,#241209 0%,#000 55%);position:relative;overflow:hidden;display:flex;flex-direction:column;">
+
+  <div style="flex:1;overflow:auto;padding:28px 20px 8px;display:flex;flex-direction:column;gap:16px;">
+
+    <!-- Header -->
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;flex-direction:column;gap:1px;">
+        <span style="font-size:14px;color:var(--text-2);letter-spacing:-0.1px;">Chào,</span>
+        <span style="font-size:28px;font-weight:700;letter-spacing:-0.5px;">Minh Anh</span>
+      </div>
+      <div class="glass" style="width:42px;height:42px;border-radius:21px;display:flex;align-items:center;justify-content:center;">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.5" y="9.5" width="3" height="5" rx="1"/><rect x="18.5" y="9.5" width="3" height="5" rx="1"/>
+          <rect x="6" y="8" width="3" height="8" rx="1"/><rect x="15" y="8" width="3" height="8" rx="1"/>
+          <path d="M9 12h6"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Streak -->
+    <div class="glass" style="border-radius:26px;padding:16px 18px;display:flex;align-items:center;gap:14px;">
+      <div style="width:52px;height:52px;border-radius:26px;background:linear-gradient(160deg,#ff8a52,#ff5c1a);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 16px rgba(255,92,26,0.4);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" stroke="none">
+          <path d="M12 2c2.2 3.8-2.6 5.1-2.6 8.6a2.6 2.6 0 0 0 5.2 0c0-1.2-.7-2-.7-2 1.7.9 2.6 2.6 2.6 4.3a5 5 0 0 1-10 0c0-4 3.2-6 5.5-10.9Z"/>
+        </svg>
+      </div>
+      <div style="display:flex;flex-direction:column;">
+        <span style="font-size:30px;font-weight:700;line-height:1;letter-spacing:-0.5px;">3</span>
+        <span style="font-size:13px;color:var(--text-2);margin-top:3px;">ngày liên tục</span>
+      </div>
+    </div>
+
+    <!-- Week calendar -->
+    <div class="glass" style="border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;">
+        <span style="font-size:15px;font-weight:600;letter-spacing:-0.2px;">Lịch tuần này</span>
+        <span style="font-size:11px;color:var(--text-3);">Chạm để đánh dấu nghỉ</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 0;border-radius:16px;background:var(--accent-soft);">
+          <span style="font-size:10px;font-weight:600;color:var(--accent);">T2</span>
+          <div style="width:20px;height:20px;border-radius:999px;background:var(--accent);display:flex;align-items:center;justify-content:center;">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 0;border-radius:16px;background:var(--accent-soft);">
+          <span style="font-size:10px;font-weight:600;color:var(--accent);">T3</span>
+          <div style="width:20px;height:20px;border-radius:999px;background:var(--accent);display:flex;align-items:center;justify-content:center;">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 0;border-radius:16px;background:rgba(10,132,255,0.14);">
+          <span style="font-size:10px;font-weight:600;color:var(--sky);">T4</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="var(--sky)" stroke="none"><path d="M21 12.5A9 9 0 1 1 11.5 3a7 7 0 0 0 9.5 9.5Z"/></svg>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 0;border-radius:16px;">
+          <span style="font-size:10px;font-weight:600;color:var(--text-3);">T5</span>
+          <span style="width:5px;height:5px;border-radius:999px;background:var(--text-3);"></span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 0;border-radius:16px;box-shadow:inset 0 0 0 1.5px rgba(255,92,26,0.55);">
+          <span style="font-size:10px;font-weight:600;color:var(--text-2);">T6</span>
+          <span style="width:5px;height:5px;border-radius:999px;background:var(--text-3);"></span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 0;border-radius:16px;opacity:0.4;">
+          <span style="font-size:10px;font-weight:600;color:var(--text-3);">T7</span>
+          <span style="width:5px;height:5px;border-radius:999px;background:var(--text-3);"></span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 0;border-radius:16px;opacity:0.4;">
+          <span style="font-size:10px;font-weight:600;color:var(--text-3);">CN</span>
+          <span style="width:5px;height:5px;border-radius:999px;background:var(--text-3);"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stat cards -->
+    <div style="display:flex;gap:12px;">
+      <div class="glass" style="flex:1;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:4px;">
+        <span style="font-size:11px;color:var(--text-2);">Buổi tuần này</span>
+        <span style="font-size:24px;font-weight:700;letter-spacing:-0.3px;">2</span>
+      </div>
+      <div class="glass" style="flex:1;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:4px;">
+        <span style="font-size:11px;color:var(--text-2);">Volume tuần này</span>
+        <span style="font-size:24px;font-weight:700;letter-spacing:-0.3px;">3.600 kg</span>
+        <span style="font-size:11px;font-weight:600;color:var(--green);display:flex;align-items:center;gap:3px;">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15l5-5 4 4 7-8"/></svg>
+          +12%
+        </span>
+      </div>
+    </div>
+
+    <!-- Volume chart -->
+    <div class="glass" style="border-radius:24px;padding:16px;">
+      <span style="font-size:13px;font-weight:600;color:var(--text-2);">Volume theo tuần</span>
+      <svg viewBox="0 0 320 110" width="100%" height="110" style="margin-top:6px;overflow:visible;">
+        <defs>
+          <linearGradient id="volgrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ff5c1a" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#ff5c1a" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,80 L45,60 90,90 135,40 180,50 225,20 270,35 L320,15 L320,100 L0,100 Z" fill="url(#volgrad)"/>
+        <path d="M0,80 L45,60 90,90 135,40 180,50 225,20 270,35 L320,15" fill="none" stroke="#ff5c1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="0" y="108" font-size="9" fill="rgba(235,235,245,0.3)" font-family="-apple-system">T30</text>
+        <text x="130" y="108" font-size="9" fill="rgba(235,235,245,0.3)" font-family="-apple-system">T33</text>
+        <text x="290" y="108" font-size="9" fill="rgba(235,235,245,0.3)" font-family="-apple-system">T36</text>
+      </svg>
+    </div>
+
+    <!-- Recent sessions: Apple grouped list -->
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-size:15px;font-weight:600;letter-spacing:-0.2px;">Buổi tập gần đây</span>
+        <a href="#" style="font-size:13px;font-weight:600;">Xem tất cả</a>
+      </div>
+
+      <div class="glass" style="border-radius:22px;overflow:hidden;">
+        <div style="padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);">
+          <div style="display:flex;flex-direction:column;gap:2px;">
+            <span style="font-size:15px;font-weight:600;">Push (Đẩy)</span>
+            <span style="font-size:12px;color:var(--text-2);">31/8/2026 · 5 bài · 48:20</span>
+          </div>
+          <span style="font-size:15px;font-weight:700;color:var(--accent);">1.800 kg</span>
+        </div>
+        <div style="padding:14px 16px;display:flex;align-items:center;justify-content:space-between;">
+          <div style="display:flex;flex-direction:column;gap:2px;">
+            <span style="font-size:15px;font-weight:600;">Legs (Chân)</span>
+            <span style="font-size:12px;color:var(--text-2);">29/8/2026 · 5 bài · 52:10</span>
+          </div>
+          <span style="font-size:15px;font-weight:700;color:var(--accent);">1.800 kg</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom nav: frosted glass -->
+  <div style="height:82px;flex-shrink:0;background:rgba(20,20,22,0.72);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border-top:0.5px solid var(--border);display:flex;align-items:center;padding:0 8px;position:relative;">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--accent);">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9h12v-9"/></svg>
+      <span style="font-size:10px;font-weight:600;">Tổng quan</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--text-2);">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2h6"/></svg>
+      <span style="font-size:10px;font-weight:600;">Lịch sử</span>
+    </div>
+    <div style="flex:1;display:flex;justify-content:center;">
+      <div style="width:50px;height:50px;border-radius:25px;background:var(--accent);display:flex;align-items:center;justify-content:center;margin-top:-18px;box-shadow:0 8px 20px rgba(255,92,26,0.45);">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--text-2);">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5"/><path d="M4 4.5v17"/></svg>
+      <span style="font-size:10px;font-weight:600;">Bài tập</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--text-2);">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.5 4-5.5 7-5.5s6 2 7 5.5"/></svg>
+      <span style="font-size:10px;font-weight:600;">Cá nhân</span>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script data-dc-script>
+class Component extends DCLogic {}
+</script>
+</body>
+</html>

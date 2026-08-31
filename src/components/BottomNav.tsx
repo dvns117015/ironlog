@@ -1,17 +1,18 @@
 import { NavLink, useNavigate } from 'react-router-dom'
+import { BookIcon, HistoryIcon, HomeIcon, PlusIcon, UserIcon } from './icons'
 
 const items = [
-  { to: '/', label: 'Tổng quan', icon: '🏠' },
-  { to: '/history', label: 'Lịch sử', icon: '📜' },
-  { to: '/exercises', label: 'Bài tập', icon: '📚' },
-  { to: '/profile', label: 'Cá nhân', icon: '👤' },
+  { to: '/', label: 'Tổng quan', Icon: HomeIcon },
+  { to: '/history', label: 'Lịch sử', Icon: HistoryIcon },
+  { to: '/exercises', label: 'Bài tập', Icon: BookIcon },
+  { to: '/profile', label: 'Cá nhân', Icon: UserIcon },
 ]
 
 export function BottomNav() {
   const navigate = useNavigate()
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-surface-border bg-surface/95 backdrop-blur pb-[env(safe-area-inset-bottom)]">
-      <div className="mx-auto flex max-w-md items-center justify-between px-2">
+    <nav className="glass fixed inset-x-0 bottom-0 z-30 border-x-0 border-b-0 pb-[env(safe-area-inset-bottom)]">
+      <div className="mx-auto flex max-w-md items-center px-2">
         {items.slice(0, 2).map((item) => (
           <NavLink
             key={item.to}
@@ -19,12 +20,12 @@ export function BottomNav() {
             end={item.to === '/'}
             className={({ isActive }) =>
               [
-                'flex flex-1 flex-col items-center gap-0.5 py-2.5 text-[11px] font-medium',
-                isActive ? 'text-accent' : 'text-gray-500',
+                'flex flex-1 flex-col items-center gap-1 py-3.5 text-[10px] font-semibold',
+                isActive ? 'text-accent' : 'text-ink-secondary',
               ].join(' ')
             }
           >
-            <span className="text-lg">{item.icon}</span>
+            <item.Icon size={23} />
             {item.label}
           </NavLink>
         ))}
@@ -32,10 +33,10 @@ export function BottomNav() {
         <div className="flex flex-1 items-center justify-center">
           <button
             onClick={() => navigate('/workout/new')}
-            className="-mt-6 flex h-14 w-14 items-center justify-center rounded-full bg-accent text-3xl font-bold text-white shadow-lg shadow-accent/40 active:scale-95"
+            className="-mt-[18px] flex h-[50px] w-[50px] items-center justify-center rounded-full bg-accent text-white shadow-lg shadow-accent/45 active:scale-95"
             aria-label="Tạo buổi tập mới"
           >
-            +
+            <PlusIcon size={22} strokeWidth={2.2} />
           </button>
         </div>
 
@@ -45,12 +46,12 @@ export function BottomNav() {
             to={item.to}
             className={({ isActive }) =>
               [
-                'flex flex-1 flex-col items-center gap-0.5 py-2.5 text-[11px] font-medium',
-                isActive ? 'text-accent' : 'text-gray-500',
+                'flex flex-1 flex-col items-center gap-1 py-3.5 text-[10px] font-semibold',
+                isActive ? 'text-accent' : 'text-ink-secondary',
               ].join(' ')
             }
           >
-            <span className="text-lg">{item.icon}</span>
+            <item.Icon size={23} />
             {item.label}
           </NavLink>
         ))}

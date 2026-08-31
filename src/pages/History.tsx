@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useUserData } from '../context/DataContext'
 import { sessionVolume } from '../lib/analytics'
 import { formatDateVi, formatDuration } from '../lib/dates'
+import { ChevronRightIcon } from '../components/icons'
 
 export function History() {
   const { data, deleteSession } = useUserData()
@@ -12,41 +13,46 @@ export function History() {
   const sessions = useMemo(() => [...data.sessions].sort((a, b) => b.startedAt - a.startedAt), [data.sessions])
 
   return (
-    <div className="mx-auto max-w-md px-4 pb-28 pt-6">
-      <h1 className="mb-4 text-xl font-bold text-white">Lịch sử tập luyện</h1>
+    <div className="mx-auto max-w-md px-4 pb-28 pt-7">
+      <h1 className="mb-5 text-[28px] font-bold tracking-tight text-white">Lịch sử</h1>
 
       {sessions.length === 0 ? (
-        <div className="rounded-2xl bg-surface-raised p-8 text-center text-sm text-gray-500">
+        <div className="glass rounded-[22px] p-8 text-center text-sm text-ink-secondary">
           Chưa có buổi tập nào được ghi lại.
         </div>
       ) : (
-        <div className="space-y-2">
-          {sessions.map((s) => (
-            <div key={s.id} className="rounded-2xl bg-surface-raised p-4 shadow-card">
-              <button onClick={() => navigate(`/history/${s.id}`)} className="w-full text-left">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="text-sm font-bold text-white">{s.programName || 'Buổi tập tự do'}</div>
-                    <div className="mt-0.5 text-xs text-gray-500">
-                      {formatDateVi(s.date)} · {s.exercises.length} bài · {formatDuration(s.durationSec)}
-                    </div>
+        <div className="glass overflow-hidden rounded-[22px]">
+          {sessions.map((s, i) => (
+            <div key={s.id} className={i !== sessions.length - 1 ? 'border-b border-white/[0.09]' : ''}>
+              <button onClick={() => navigate(`/history/${s.id}`)} className="flex w-full items-center gap-3 p-4 text-left active:bg-white/[0.04]">
+                <div className="min-w-0 flex-1">
+                  <div className="text-[15px] font-semibold text-white">{s.programName || 'Buổi tập tự do'}</div>
+                  <div className="mt-0.5 text-xs text-ink-secondary">
+                    {formatDateVi(s.date)} · {s.exercises.length} bài · {formatDuration(s.durationSec)}
                   </div>
-                  <div className="text-sm font-bold text-accent">{sessionVolume(s).toLocaleString('vi-VN')} kg</div>
                 </div>
+                <div className="shrink-0 text-[15px] font-bold text-accent">{sessionVolume(s).toLocaleString('vi-VN')} kg</div>
+                <ChevronRightIcon size={14} className="shrink-0 text-ink-tertiary" />
               </button>
-              <div className="mt-2 flex justify-end">
+              <div className="flex justify-end px-4 pb-2.5">
                 {confirmId === s.id ? (
-                  <div className="flex items-center gap-2 text-xs">
-                    <span className="text-gray-500">Xoá buổi này?</span>
-                    <button onClick={() => setConfirmId(null)} className="font-semibold text-gray-400">
+                  <div className="flex items-center gap-3 text-xs">
+                    <span className="text-ink-secondary">Xoá buổi này?</span>
+                    <button onClick={() => setConfirmId(null)} className="font-semibold text-ink-secondary">
                       Huỷ
                     </button>
-                    <button onClick={() => { deleteSession(s.id); setConfirmId(null) }} className="font-semibold text-red-400">
+                    <button
+                      onClick={() => {
+                        deleteSession(s.id)
+                        setConfirmId(null)
+                      }}
+                      className="font-semibold text-bad"
+                    >
                       Xoá
                     </button>
                   </div>
                 ) : (
-                  <button onClick={() => setConfirmId(s.id)} className="text-xs font-semibold text-gray-600">
+                  <button onClick={() => setConfirmId(s.id)} className="text-xs font-semibold text-ink-tertiary">
                     Xoá
                   </button>
                 )}

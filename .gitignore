@@ -28,6 +28,14 @@ android/*.jks
 # generated icon/screenshot sources (regeneratable via scripts/*)
 resources/*.png
 
+# Claude Design canvas: keep the .dc.html/canvas.json source, drop the
+# multi-MB seeded payload (regenerate via seed-canvas.mjs)
+design/**/*-mockups.html
+
+# Storybook build output
+*storybook.log
+storybook-static
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
