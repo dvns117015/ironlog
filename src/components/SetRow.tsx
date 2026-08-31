@@ -15,17 +15,20 @@ function NumberStepper({
   step,
   onChange,
   decimals = false,
+  unit,
 }: {
   value: number
   step: number
   onChange: (v: number) => void
   decimals?: boolean
+  unit: string
 }) {
   return (
     <div className="flex items-center gap-[5px]">
       <button
         onClick={() => onChange(Math.max(0, value - step))}
         className="glass-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-xl text-ink-secondary active:scale-90"
+        aria-label={`Giảm ${unit}`}
       >
         <MinusIcon size={10} strokeWidth={3} />
       </button>
@@ -34,12 +37,14 @@ function NumberStepper({
         inputMode="decimal"
         value={value}
         onChange={(e) => onChange(Number(e.target.value) || 0)}
+        aria-label={unit}
         className="w-10 shrink-0 bg-transparent text-center text-[15px] font-bold text-white outline-none"
         step={decimals ? 0.5 : 1}
       />
       <button
         onClick={() => onChange(value + step)}
         className="glass-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-xl text-ink-secondary active:scale-90"
+        aria-label={`Tăng ${unit}`}
       >
         <PlusIcon size={10} strokeWidth={3} />
       </button>
@@ -58,11 +63,11 @@ export function SetRow({ index, set, isPr, onChange, onToggleDone, onDelete }: P
 
       <div className="flex flex-1 items-center justify-between gap-2">
         <div className="flex items-center gap-[5px]">
-          <NumberStepper value={set.kg} step={2.5} decimals onChange={(v) => onChange({ kg: v })} />
+          <NumberStepper value={set.kg} step={2.5} decimals unit="kg" onChange={(v) => onChange({ kg: v })} />
           <span className="text-[9px] text-ink-tertiary">kg</span>
         </div>
         <div className="flex items-center gap-[5px]">
-          <NumberStepper value={set.reps} step={1} onChange={(v) => onChange({ reps: v })} />
+          <NumberStepper value={set.reps} step={1} unit="reps" onChange={(v) => onChange({ reps: v })} />
           <span className="text-[9px] text-ink-tertiary">reps</span>
         </div>
       </div>
