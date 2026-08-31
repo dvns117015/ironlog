@@ -14,6 +14,7 @@ import {
   weeklyVolumeSeries,
 } from '../lib/analytics'
 import { addDays, formatDateVi, formatDuration, todayISO, weekKey } from '../lib/dates'
+import { DumbbellIcon } from '../components/icons'
 
 export function Dashboard() {
   const { displayName } = useAuth()
@@ -52,20 +53,20 @@ export function Dashboard() {
     <div className="mx-auto max-w-md px-4 pb-28 pt-6">
       <div className="mb-5 flex items-center justify-between">
         <div>
-          <p className="text-sm text-gray-500">Chào,</p>
-          <h1 className="text-xl font-bold text-white">{displayName}</h1>
+          <p className="text-sm text-ink-secondary">Chào,</p>
+          <h1 className="text-[22px] font-bold tracking-tight text-white">{displayName}</h1>
         </div>
-        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-surface-raised text-xl">
-          💪
+        <div className="glass flex h-[42px] w-[42px] items-center justify-center rounded-full">
+          <DumbbellIcon size={19} className="text-accent" />
         </div>
       </div>
 
       <StreakBadge streak={streak} />
 
-      <div className="mt-5">
-        <div className="mb-2 flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-gray-300">Lịch tuần này</h2>
-          <span className="text-[11px] text-gray-600">Chạm ngày trống để đánh dấu nghỉ</span>
+      <div className="mt-4">
+        <div className="mb-2.5 flex items-center justify-between">
+          <h2 className="text-[15px] font-semibold tracking-tight text-white">Lịch tuần này</h2>
+          <span className="text-[11px] text-ink-tertiary">Chạm để đánh dấu nghỉ</span>
         </div>
         <WeekCalendar trainedDates={trained} restDates={restSet} onToggleRest={toggleRestDay} />
       </div>
@@ -84,32 +85,34 @@ export function Dashboard() {
         <VolumeChart data={volumeSeries} />
       </div>
 
-      <div className="mt-6">
-        <div className="mb-2 flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-gray-300">Buổi tập gần đây</h2>
-          <button onClick={() => navigate('/history')} className="text-xs font-semibold text-accent">
+      <div className="mt-5">
+        <div className="mb-2.5 flex items-center justify-between">
+          <h2 className="text-[15px] font-semibold tracking-tight text-white">Buổi tập gần đây</h2>
+          <button onClick={() => navigate('/history')} className="text-[13px] font-semibold text-accent">
             Xem tất cả
           </button>
         </div>
         {recentSessions.length === 0 ? (
-          <div className="rounded-2xl bg-surface-raised p-6 text-center text-sm text-gray-500">
+          <div className="glass rounded-[22px] p-6 text-center text-sm text-ink-secondary">
             Chưa có buổi tập nào. Nhấn nút + để bắt đầu!
           </div>
         ) : (
-          <div className="space-y-2">
-            {recentSessions.map((s) => (
+          <div className="glass overflow-hidden rounded-[22px]">
+            {recentSessions.map((s, i) => (
               <button
                 key={s.id}
                 onClick={() => navigate(`/history/${s.id}`)}
-                className="flex w-full items-center justify-between rounded-2xl bg-surface-raised p-4 text-left shadow-card active:scale-[0.99]"
+                className={`flex w-full items-center justify-between p-4 text-left active:bg-white/[0.04] ${
+                  i !== recentSessions.length - 1 ? 'border-b border-white/[0.09]' : ''
+                }`}
               >
                 <div>
-                  <div className="text-sm font-semibold text-white">{s.programName || 'Buổi tập tự do'}</div>
-                  <div className="text-xs text-gray-500">
+                  <div className="text-[15px] font-semibold text-white">{s.programName || 'Buổi tập tự do'}</div>
+                  <div className="text-xs text-ink-secondary">
                     {formatDateVi(s.date)} · {s.exercises.length} bài · {formatDuration(s.durationSec)}
                   </div>
                 </div>
-                <div className="text-sm font-bold text-accent">
+                <div className="text-[15px] font-bold text-accent">
                   {sessionVolume(s).toLocaleString('vi-VN')} kg
                 </div>
               </button>

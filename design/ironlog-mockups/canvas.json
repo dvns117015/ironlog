@@ -1,0 +1,12 @@
+{
+  "artboards": [
+    { "file": "Main.dc.html", "x": 0, "y": 0, "w": 390, "h": 844 },
+    { "file": "ActiveWorkout.dc.html", "x": 470, "y": 0, "w": 390, "h": 844 },
+    { "file": "History.dc.html", "x": 940, "y": 0, "w": 390, "h": 844 },
+    { "file": "ExerciseLibrary.dc.html", "x": 1410, "y": 0, "w": 390, "h": 844 }
+  ],
+  "annotations": [
+    { "id": "brief-summary", "x": 0, "y": -110, "w": 1800, "text": "IronLog — mockup tinh chỉnh thiết kế (dark, accent cam #ff5c1a, icon SVG thay emoji chức năng, giữ emoji cảm xúc như 🏆). Tổng quan · Đang tập · Lịch sử · Thư viện bài tập." }
+  ],
+  "launch": { "view": "canvas" }
+}

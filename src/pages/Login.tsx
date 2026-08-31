@@ -37,28 +37,31 @@ export function Login() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-surface px-6">
+    <div className="flex min-h-screen flex-col items-center justify-center px-6">
       <div className="mb-8 flex flex-col items-center gap-2">
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-accent text-3xl shadow-card">
+        <div
+          className="flex h-16 w-16 items-center justify-center rounded-[26px] text-3xl"
+          style={{ background: 'linear-gradient(160deg,#ff8a52,#ff5c1a)', boxShadow: '0 6px 16px rgba(255,92,26,0.4)' }}
+        >
           🏋️
         </div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-white">IronLog</h1>
-        <p className="text-sm text-gray-500">Nhật ký tập gym của bạn</p>
+        <h1 className="text-2xl font-bold tracking-tight text-white">IronLog</h1>
+        <p className="text-sm text-ink-secondary">Nhật ký tập gym của bạn</p>
       </div>
 
       {!isSupabaseConfigured && (
-        <div className="mb-4 w-full max-w-sm rounded-xl bg-red-500/10 px-4 py-3 text-xs text-red-300">
+        <div className="mb-4 w-full max-w-sm rounded-2xl bg-bad/10 px-4 py-3 text-xs text-bad">
           Chưa cấu hình Supabase (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY). Xem file .env.example.
         </div>
       )}
 
       <form onSubmit={submit} className="w-full max-w-sm space-y-3">
-        <div className="flex rounded-xl bg-surface-raised p-1">
+        <div className="glass flex rounded-2xl p-1">
           <button
             type="button"
             onClick={() => setMode('login')}
-            className={`flex-1 rounded-lg py-2 text-sm font-semibold transition-colors ${
-              mode === 'login' ? 'bg-accent text-white' : 'text-gray-400'
+            className={`flex-1 rounded-xl py-2 text-sm font-semibold transition-colors ${
+              mode === 'login' ? 'bg-accent text-white' : 'text-ink-secondary'
             }`}
           >
             Đăng nhập
@@ -66,8 +69,8 @@ export function Login() {
           <button
             type="button"
             onClick={() => setMode('register')}
-            className={`flex-1 rounded-lg py-2 text-sm font-semibold transition-colors ${
-              mode === 'register' ? 'bg-accent text-white' : 'text-gray-400'
+            className={`flex-1 rounded-xl py-2 text-sm font-semibold transition-colors ${
+              mode === 'register' ? 'bg-accent text-white' : 'text-ink-secondary'
             }`}
           >
             Đăng ký
@@ -80,7 +83,7 @@ export function Login() {
           placeholder="Email"
           type="email"
           autoCapitalize="none"
-          className="w-full rounded-xl bg-surface-raised px-4 py-3 text-white placeholder-gray-500 outline-none ring-1 ring-surface-border focus:ring-accent"
+          className="glass w-full rounded-2xl px-4 py-3 text-white placeholder-ink-secondary outline-none"
         />
 
         {mode === 'register' && (
@@ -88,7 +91,7 @@ export function Login() {
             value={displayName}
             onChange={(e) => setDisplayName(e.target.value)}
             placeholder="Tên hiển thị"
-            className="w-full rounded-xl bg-surface-raised px-4 py-3 text-white placeholder-gray-500 outline-none ring-1 ring-surface-border focus:ring-accent"
+            className="glass w-full rounded-2xl px-4 py-3 text-white placeholder-ink-secondary outline-none"
           />
         )}
 
@@ -97,21 +100,21 @@ export function Login() {
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Mật khẩu"
           type="password"
-          className="w-full rounded-xl bg-surface-raised px-4 py-3 text-white placeholder-gray-500 outline-none ring-1 ring-surface-border focus:ring-accent"
+          className="glass w-full rounded-2xl px-4 py-3 text-white placeholder-ink-secondary outline-none"
         />
 
-        {error && <p className="text-sm font-medium text-red-400">{error}</p>}
-        {info && <p className="text-sm font-medium text-emerald-400">{info}</p>}
+        {error && <p className="text-sm font-medium text-bad">{error}</p>}
+        {info && <p className="text-sm font-medium text-good">{info}</p>}
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-xl bg-accent py-3 text-sm font-bold text-white shadow-card active:scale-[0.98] disabled:opacity-60"
+          className="w-full rounded-2xl bg-accent py-3 text-sm font-semibold text-white active:scale-[0.98] disabled:opacity-60"
         >
           {loading ? 'Đang xử lý…' : mode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản'}
         </button>
 
-        <p className="pt-2 text-center text-xs text-gray-600">
+        <p className="pt-2 text-center text-xs text-ink-tertiary">
           Bằng việc tiếp tục, bạn đồng ý với{' '}
           <Link to="/terms" className="text-accent">
             Điều khoản sử dụng

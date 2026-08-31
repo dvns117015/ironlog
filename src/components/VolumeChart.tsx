@@ -3,10 +3,8 @@ import { AreaChart, Area, ResponsiveContainer, XAxis, Tooltip } from 'recharts'
 export function VolumeChart({ data }: { data: { week: string; volume: number }[] }) {
   const hasData = data.some((d) => d.volume > 0)
   return (
-    <div className="rounded-2xl bg-surface-raised p-4 shadow-card">
-      <div className="mb-2 text-[11px] font-medium uppercase tracking-wide text-gray-500">
-        Volume theo tuần (kg)
-      </div>
+    <div className="glass rounded-[24px] p-4">
+      <div className="mb-1.5 text-[13px] font-semibold text-ink-secondary">Volume theo tuần</div>
       {hasData ? (
         <div className="h-36">
           <ResponsiveContainer width="100%" height="100%">
@@ -24,8 +22,8 @@ export function VolumeChart({ data }: { data: { week: string; volume: number }[]
                 tickLine={false}
               />
               <Tooltip
-                contentStyle={{ background: '#1b1b1f', border: '1px solid #2c2c33', borderRadius: 8, fontSize: 12 }}
-                labelStyle={{ color: '#9ca3af' }}
+                contentStyle={{ background: 'rgba(28,28,30,0.9)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12, fontSize: 12 }}
+                labelStyle={{ color: 'rgba(235,235,245,0.6)' }}
                 formatter={(v) => [`${Number(v).toLocaleString('vi-VN')} kg`, 'Volume']}
               />
               <Area type="monotone" dataKey="volume" stroke="#ff5c1a" strokeWidth={2} fill="url(#volGrad)" />

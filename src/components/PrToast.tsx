@@ -9,7 +9,8 @@ export function PrToast({ event, onClose }: { event: PrEvent; onClose: () => voi
     <div className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-[calc(env(safe-area-inset-top)+12px)]">
       <div
         onClick={onClose}
-        className="animate-toast pointer-events-auto flex max-w-md items-center gap-3 rounded-2xl border border-accent/40 bg-surface-higher px-4 py-3 shadow-card"
+        className="glass animate-toast pointer-events-auto flex max-w-md items-center gap-3 rounded-[22px] px-4 py-3"
+        style={{ borderColor: 'rgba(255,92,26,0.4)' }}
       >
         <span className="animate-pop text-3xl">🏆</span>
         <div>

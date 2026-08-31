@@ -24,15 +24,11 @@ async function shot(name) {
 
 await page.goto(BASE)
 
-// Register a fresh demo account for clean, presentable data
-const uniq = Date.now().toString().slice(-6)
-await page.getByPlaceholder('Tên đăng nhập').fill(`store_demo_${uniq}`)
-await page.getByRole('button', { name: 'Đăng ký' }).click()
-await page.getByPlaceholder('Tên đăng nhập').fill(`store_demo_${uniq}`)
-await page.getByPlaceholder('Tên hiển thị').fill('Minh Anh')
+// Log in with the already-confirmed Supabase test account
+await page.getByPlaceholder('Email').fill('dvns117015+test1@gmail.com')
 await page.getByPlaceholder('Mật khẩu').fill('demo12345')
-await page.getByRole('button', { name: 'Tạo tài khoản' }).click()
-await page.waitForTimeout(500)
+await page.locator('button[type="submit"]').click()
+await page.waitForTimeout(800)
 
 // --- Seed a couple of realistic workouts via the UI ---
 async function doWorkout(templateName, kgBoost = 0) {
@@ -40,14 +36,8 @@ async function doWorkout(templateName, kgBoost = 0) {
   await page.getByText(templateName, { exact: true }).click()
   await page.getByRole('button', { name: /Bắt đầu tập/ }).click()
   await page.waitForTimeout(300)
-  const plusButtons = page.locator('button', { hasText: '+' }).filter({ hasText: '+' })
-  // bump kg on first few sets and mark them done for realistic numbers/PRs
   const doneButtons = page.getByLabel('Đánh dấu hoàn thành')
   const count = await doneButtons.count()
-  const kgPlusButtons = page.locator('input[type="number"]')
-  for (let i = 0; i < Math.min(count, 9); i++) {
-    // increase kg a bit via the stepper next to each set (every set has a kg '+' then reps '+')
-  }
   for (let i = 0; i < Math.min(count, 9); i++) {
     await doneButtons.nth(i).click()
     await page.waitForTimeout(80)
@@ -71,9 +61,8 @@ await page.getByText('StrongLifts 5×5', { exact: true }).click()
 await page.getByRole('button', { name: /Bắt đầu tập/ }).click()
 await page.waitForTimeout(300)
 // bump first set kg up so it's a new PR, then mark done to trigger PR toast + rest timer
-const firstMinus = page.locator('button', { hasText: '−' }).first()
-const firstPlus = page.locator('button', { hasText: '+' }).first()
-for (let i = 0; i < 6; i++) await firstPlus.click()
+const firstKgPlus = page.getByLabel('Tăng kg').first()
+for (let i = 0; i < 6; i++) await firstKgPlus.click()
 await page.getByLabel('Đánh dấu hoàn thành').first().click()
 await shot('02-active-workout')
 await page.waitForTimeout(3200) // let PR toast auto-dismiss before navigating away
