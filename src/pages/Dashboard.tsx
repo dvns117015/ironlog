@@ -1,0 +1,122 @@
+import { useMemo } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+import { useUserData } from '../context/DataContext'
+import { StreakBadge } from '../components/StreakBadge'
+import { WeekCalendar } from '../components/WeekCalendar'
+import { StatCard } from '../components/StatCard'
+import { VolumeChart } from '../components/VolumeChart'
+import {
+  calcStreak,
+  sessionVolume,
+  sessionsThisWeek,
+  trainedDates,
+  weeklyVolumeSeries,
+} from '../lib/analytics'
+import { addDays, formatDateVi, formatDuration, todayISO, weekKey } from '../lib/dates'
+
+export function Dashboard() {
+  const { displayName } = useAuth()
+  const { data, toggleRestDay } = useUserData()
+  const navigate = useNavigate()
+
+  const streak = useMemo(() => calcStreak(data.sessions, data.restDays), [data.sessions, data.restDays])
+  const trained = useMemo(() => trainedDates(data.sessions), [data.sessions])
+  const restSet = useMemo(() => new Set(data.restDays), [data.restDays])
+
+  const thisWeek = useMemo(() => sessionsThisWeek(data.sessions), [data.sessions])
+  const lastWeekVolume = useMemo(() => {
+    const lastWeekKey = weekKey(addDays(todayISO(), -7))
+    return data.sessions
+      .filter((s) => weekKey(s.date) === lastWeekKey)
+      .reduce((sum, s) => sum + sessionVolume(s), 0)
+  }, [data.sessions])
+
+  const thisWeekVolume = useMemo(
+    () => thisWeek.reduce((sum, s) => sum + sessionVolume(s), 0),
+    [thisWeek],
+  )
+
+  const trend: 'up' | 'down' | 'flat' =
+    lastWeekVolume === 0 ? 'flat' : thisWeekVolume > lastWeekVolume ? 'up' : thisWeekVolume < lastWeekVolume ? 'down' : 'flat'
+  const trendPct = lastWeekVolume > 0 ? Math.round(((thisWeekVolume - lastWeekVolume) / lastWeekVolume) * 100) : 0
+
+  const volumeSeries = useMemo(() => weeklyVolumeSeries(data.sessions, 8), [data.sessions])
+
+  const recentSessions = useMemo(
+    () => [...data.sessions].sort((a, b) => b.startedAt - a.startedAt).slice(0, 3),
+    [data.sessions],
+  )
+
+  return (
+    <div className="mx-auto max-w-md px-4 pb-28 pt-6">
+      <div className="mb-5 flex items-center justify-between">
+        <div>
+          <p className="text-sm text-gray-500">Chào,</p>
+          <h1 className="text-xl font-bold text-white">{displayName}</h1>
+        </div>
+        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-surface-raised text-xl">
+          💪
+        </div>
+      </div>
+
+      <StreakBadge streak={streak} />
+
+      <div className="mt-5">
+        <div className="mb-2 flex items-center justify-between">
+          <h2 className="text-sm font-semibold text-gray-300">Lịch tuần này</h2>
+          <span className="text-[11px] text-gray-600">Chạm ngày trống để đánh dấu nghỉ</span>
+        </div>
+        <WeekCalendar trainedDates={trained} restDates={restSet} onToggleRest={toggleRestDay} />
+      </div>
+
+      <div className="mt-5 flex gap-3">
+        <StatCard label="Buổi tuần này" value={String(thisWeek.length)} />
+        <StatCard
+          label="Volume tuần này"
+          value={`${thisWeekVolume.toLocaleString('vi-VN')} kg`}
+          sub={lastWeekVolume > 0 ? `${trendPct > 0 ? '+' : ''}${trendPct}% so với tuần trước` : undefined}
+          trend={trend}
+        />
+      </div>
+
+      <div className="mt-5">
+        <VolumeChart data={volumeSeries} />
+      </div>
+
+      <div className="mt-6">
+        <div className="mb-2 flex items-center justify-between">
+          <h2 className="text-sm font-semibold text-gray-300">Buổi tập gần đây</h2>
+          <button onClick={() => navigate('/history')} className="text-xs font-semibold text-accent">
+            Xem tất cả
+          </button>
+        </div>
+        {recentSessions.length === 0 ? (
+          <div className="rounded-2xl bg-surface-raised p-6 text-center text-sm text-gray-500">
+            Chưa có buổi tập nào. Nhấn nút + để bắt đầu!
+          </div>
+        ) : (
+          <div className="space-y-2">
+            {recentSessions.map((s) => (
+              <button
+                key={s.id}
+                onClick={() => navigate(`/history/${s.id}`)}
+                className="flex w-full items-center justify-between rounded-2xl bg-surface-raised p-4 text-left shadow-card active:scale-[0.99]"
+              >
+                <div>
+                  <div className="text-sm font-semibold text-white">{s.programName || 'Buổi tập tự do'}</div>
+                  <div className="text-xs text-gray-500">
+                    {formatDateVi(s.date)} · {s.exercises.length} bài · {formatDuration(s.durationSec)}
+                  </div>
+                </div>
+                <div className="text-sm font-bold text-accent">
+                  {sessionVolume(s).toLocaleString('vi-VN')} kg
+                </div>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}

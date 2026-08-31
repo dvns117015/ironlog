@@ -1,0 +1,26 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1b1b1f"/>
+      <stop offset="100%" stop-color="#0c0c0e"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff8a52"/>
+      <stop offset="100%" stop-color="#ff5c1a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+
+  <!-- dumbbell, centered with generous padding for adaptive-icon safe zone -->
+  <g transform="translate(512 512)">
+    <!-- bar -->
+    <rect x="-240" y="-36" width="480" height="72" rx="36" fill="url(#bar)"/>
+    <!-- left weights -->
+    <rect x="-340" y="-110" width="80" height="220" rx="24" fill="url(#bar)"/>
+    <rect x="-260" y="-160" width="46" height="320" rx="20" fill="url(#bar)"/>
+    <!-- right weights -->
+    <rect x="260" y="-110" width="80" height="220" rx="24" fill="url(#bar)"/>
+    <rect x="214" y="-160" width="46" height="320" rx="20" fill="url(#bar)"/>
+  </g>
+</svg>
